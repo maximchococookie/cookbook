@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+actor Utilizator as U
+actor Moderator as M
+M --|> U
+rectangle CookBook {
+  usecase "Autentificare" as A
+  usecase "Căutare și filtrare" as C
+  usecase "Vizualizare rețetă" as V
+  usecase "Adăugare rețetă" as R
+  usecase "Salvare la favorite" as F
+  usecase "Validare date" as D
+  usecase "Aprobare / respingere" as P
+  usecase "Ștergere rețetă" as S
+}
+U -- A
+U -- C
+U -- V
+U -- R
+U -- F
+R ..> D : <<include>>
+M -- P
+M -- S
+@enduml

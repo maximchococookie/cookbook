@@ -1,0 +1,22 @@
+@startuml
+start
+:Apasă „Adaugă rețetă”;
+if (Este autentificat?) then (nu)
+  :Se autentifică;
+endif
+:Completează formularul;
+:Trimite formularul;
+while (Datele sunt invalide?) is (da)
+  :Afișează mesaj de eroare;
+  :Corectează și retrimite formularul;
+endwhile (nu)
+:Trimite rețeta spre moderare;
+:Moderatorul verifică rețeta;
+if (Rețeta este aprobată?) then (da)
+  :Publică rețeta;
+else (nu)
+  :Respinge rețeta;
+endif
+:Comunică rezultatul autorului;
+stop
+@enduml
